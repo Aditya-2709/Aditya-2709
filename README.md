@@ -14,24 +14,23 @@ ADITYA // ALGOTHIX — DOT-MATRIX & PHOSPHOR-EMERALD GITHUB PROFILE README
 <img src="https://img.shields.io/badge/ALGOTHIX_OS_(ALX)-LIVE_WEBSITE-10B981?style=for-the-badge&logo=linux&logoColor=050706&labelColor=0A0E0C" alt="Algothix OS Live" />
 </a>
 <a href="https://paperaitestgenerator.netlify.app" target="_blank">
-<img src="https://img.shields.io/badge/PAPER_AI-LIVE_v1-34D399?style=for-the-badge&logo=google-gemini&logoColor=050706&labelColor=0A0E0C" alt="Paper AI Live" />
+<img src="https://img.shields.io/badge/PAPER_AI-LIVE_v1-34D399?style=for-the-badge&logo=googlegemini&logoColor=050706&labelColor=0A0E0C" alt="Paper AI Live" />
 </a>
 <a href="https://github.com/Aditya-2709?tab=repositories" target="_blank">
 <img src="https://img.shields.io/badge/REPOSITORIES-EXPLORE-F4F7F5?style=for-the-badge&logo=github&logoColor=050706&labelColor=0A0E0C" alt="GitHub Repositories" />
 </a>
 </p>
 </div>
-⁠01 // FOUNDER DOSSIER⁠ <br>
+⁠01 // FOUNDER DOSSIER⁠
 I am Aditya Gawande—a student founder, full-stack systems developer, and the founder of Algothix. Operating at the intersection of deep systems engineering and real-world product execution, I build software engineered to solve high-friction problems cleanly across healthcare infrastructure, ultra-lightweight Linux operating environments, and AI-driven edtech.
-<br>
 ⁠02 // ALGOTHIX VENTURES & DEPLOYED SYSTEMS⁠
 <table>
 <tr>
 <td width="100%" colspan="2">
 <h4>🟢 SYS_01 // FixQue — Unified Healthcare & Split-Billing Platform</h4>
 <img src="https://img.shields.io/badge/STATUS-WORKING_(ACTIVE_DEVELOPMENT)-10B981?style=flat-square&labelColor=050706" alt="Status: Working" />
-<img src="https://img.shields.io/badge/ARCHITECTURE-4_ROLE_ISOLATED_PORTALS-0A0E0C?style=flat-square&color=34D399" alt="4 Portals" />
-<img src="https://img.shields.io/badge/PAYMENTS-UPI_%26_CARD_SPLIT_BILLING-0A0E0C?style=flat-square&color=F4F7F5" alt="Split Billing" />
+<img src="https://img.shields.io/badge/ARCHITECTURE-4_ROLE_ISOLATED_PORTALS-34D399?style=flat-square&labelColor=050706" alt="4 Portals" />
+<img src="https://img.shields.io/badge/PAYMENTS-UPI_%26_CARD_SPLIT_BILLING-F4F7F5?style=flat-square&labelColor=050706" alt="Split Billing" />
 
 
 
@@ -93,29 +92,37 @@ A lightweight, <strong>Debian-based Linux distribution</strong> crafted for prog
 </tr>
 </table>
 ⁠03 // FULL-SPECTRUM ENGINEERING STACK⁠
-<div align="center">
-Systems & OS Engineering
+<p align="center">
+<strong>Systems & OS Engineering</strong>
 
+<img src="https://img.shields.io/badge/Debian_Linux-050706?style=for-the-badge&logo=debian&logoColor=34D399" alt="Debian Linux" />
+<img src="https://img.shields.io/badge/Bash_%2F_Shell-050706?style=for-the-badge&logo=gnubash&logoColor=10B981" alt="Bash / Shell" />
+<img src="https://img.shields.io/badge/Git-050706?style=for-the-badge&logo=git&logoColor=F4F7F5" alt="Git" />
+</p>
+<p align="center">
+<strong>Web, Cloud & AI Architecture</strong>
 
-
-Web, Cloud & AI Architecture
-
-
-
-
-
-
-
-
-
-</div>
+<img src="https://img.shields.io/badge/TypeScript-050706?style=for-the-badge&logo=typescript&logoColor=34D399" alt="TypeScript" />
+<img src="https://img.shields.io/badge/React-050706?style=for-the-badge&logo=react&logoColor=10B981" alt="React" />
+<img src="https://img.shields.io/badge/Next.js-050706?style=for-the-badge&logo=nextdotjs&logoColor=F4F7F5" alt="Next.js" />
+<img src="https://img.shields.io/badge/Tailwind_CSS-050706?style=for-the-badge&logo=tailwindcss&logoColor=34D399" alt="Tailwind CSS" />
+<img src="https://img.shields.io/badge/Three.js-050706?style=for-the-badge&logo=threedotjs&logoColor=F4F7F5" alt="Three.js" />
+<img src="https://img.shields.io/badge/Firebase-050706?style=for-the-badge&logo=firebase&logoColor=10B981" alt="Firebase" />
+<img src="https://img.shields.io/badge/Google_Gemini_AI-050706?style=for-the-badge&logo=googlegemini&logoColor=34D399" alt="Google Gemini AI" />
+<img src="https://img.shields.io/badge/Vercel-050706?style=for-the-badge&logo=vercel&logoColor=F4F7F5" alt="Vercel" />
+<img src="https://img.shields.io/badge/Netlify-050706?style=for-the-badge&logo=netlify&logoColor=10B981" alt="Netlify" />
+</p>
 ⁠04 // GITHUB TELEMETRY & ACTIVITY MATRIX⁠
-<div align="center">
-<img height="165em" src="https://github-readme-stats.vercel.app/api?username=Aditya-2709&show_icons=true&bg_color=050706&title_color=34D399&text_color=F4F7F5&icon_color=10B981&border_color=10B981&border_radius=12&hide_rank=false" alt="Aditya's GitHub Stats" />
-<img height="165em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Aditya-2709&layout=compact&bg_color=050706&title_color=34D399&text_color=F4F7F5&border_color=10B981&border_radius=12" alt="Top Languages" />
+<p align="center">
 <img src="https://streak-stats.demolab.com?user=Aditya-2709&background=050706&border=10B981&stroke=10B981&ring=34D399&fire=10B981&currStreakNum=F4F7F5&sideNums=F4F7F5&currStreakLabel=34D399&sideLabels=94A39B&dates=94A39B&border_radius=12" alt="GitHub Streak" />
-<img width="98%" src="https://github-readme-activity-graph.vercel.app/graph?username=Aditya-2709&bg_color=050706&color=34D399&line=10B981&point=F4F7F5&area=true&area_color=10B981&hide_border=false&custom_title=ALGOTHIX%20CONTRIBUTION%20PULSE" alt="Contribution Graph" />
-</div>
+</p>
+<p align="center">
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Aditya-2709&theme=github_dark" alt="Aditya's GitHub Stats" />
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=Aditya-2709&theme=github_dark" alt="Top Languages" />
+</p>
+<p align="center">
+<img width="92%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Aditya-2709&theme=github_dark" alt="Contribution Graph" />
+</p>
 ⁠05 // CONNECT WITH ALGOTHIX⁠
 <div align="center">
 <a href="https://algothixos.vercel.app" target="_blank">
