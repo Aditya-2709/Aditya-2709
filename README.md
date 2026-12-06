@@ -1,107 +1,130 @@
+<!-- =========================================================================
+ADITYA // ALGOTHIX — DOT-MATRIX & PHOSPHOR-EMERALD GITHUB PROFILE README
+========================================================================= -->
 <div align="center">
-<!-- DOT-MATRIX / CYBER-TERMINAL HEADER BANNER -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:050706,45:064E3B,100:10B981&height=210&section=header&text=ADITYA%20%2F%2F%20ALGOTHIX&fontSize=42&fontColor=F4F7F5&fontAlignY=38&desc=Student%20Founder%20%E2%80%A2%20Systems%20Architect%20%E2%80%A2%20Founder%20of%20Algothix&descSize=16&descAlignY=60&descColor=6EE7B7&animation=fadeIn" width="100%" alt="ADITYA // ALGOTHIX Banner" />
-<!-- ANIMATED TYPING TELEMETRY -->
+<!-- Futuristic Wave / Dot-Matrix Styled Header -->
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:050706,45:064E3B,100:10B981&height=210&section=header&text=ADITYA%20%2F%2F%20ALGOTHIX&fontSize=42&fontColor=F4F7F5&fontAlignY=38&desc=STUDENT%20FOUNDER%20%E2%80%A2%20SYSTEMS%20ARCHITECT%20%E2%80%A2%20FOUNDER%20OF%20ALGOTHIX&descAlignY=62&descSize=14&animation=fadeIn" alt="ADITYA // ALGOTHIX Header" />
+<!-- Animated Monospace Typing Telemetry -->
 <a href="https://github.com/Aditya-2709">
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3200&pause=900&color=34D399&center=true&vCenter=true&multiline=false&repeat=true&width=760&height=34&lines=%5BALGOTHIX_CORE%5D+%3A%3A+FOUNDER_NODE+ONLINE+%E2%97%8F;ENGINEERING+HEALTHCARE+INFRASTRUCTURE+%26+LOW-RESOURCE+LINUX+OS;CLASS+11+STEM+%E2%80%A2+COMMON+OBSERVER+HYPOTHESIS+%E2%80%A2+2X+NATIONAL+GOLD" alt="Typing Telemetry" />
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=3200&pause=900&color=34D399&center=true&vCenter=true&width=720&lines=%5BALGOTHIX_NODE%5D+ONLINE+%E2%97%8F+ADITYA+GAWANDE;FOUNDER+%40+ALGOTHIX+%E2%80%94+SYSTEMS+%26+FULL-STACK+DEV;BUILDING+FIXQUE+%E2%80%A2+ALGOTHIX+OS+(ALX)+%E2%80%A2+PAPER+AI;FIRST+PRINCIPLES+%E2%80%A2+LOW-RESOURCE+EFFICIENCY+%E2%80%A2+ZERO+BLOAT" alt="Typing SVG" />
 </a>
-<!-- SLEEK MONOCHROME + EMERALD BADGES -->
+<!-- Quick-Action Ecosystem Badges -->
 <p>
-<a href="https://algothixos.vercel.app">
-<img src="https://img.shields.io/badge/ALGOTHIX_OS_(ALX)-LIVE_DEPLOYMENT-10B981?style=for-the-badge&logo=linux&logoColor=050706&labelColor=0A0E0C" alt="Algothix OS" />
+<a href="https://algothixos.vercel.app" target="_blank">
+<img src="https://img.shields.io/badge/ALGOTHIX_OS_(ALX)-LIVE_WEBSITE-10B981?style=for-the-badge&logo=linux&logoColor=050706&labelColor=0A0E0C" alt="Algothix OS Live" />
 </a>
-<a href="https://paperaitestgenerator.netlify.app">
-<img src="https://img.shields.io/badge/PAPER_AI-LIVE_v1_%E2%80%A2_90%2B_STUDENTS-34D399?style=for-the-badge&logo=google-gemini&logoColor=050706&labelColor=0A0E0C" alt="Paper AI" />
+<a href="https://paperaitestgenerator.netlify.app" target="_blank">
+<img src="https://img.shields.io/badge/PAPER_AI-LIVE_v1-34D399?style=for-the-badge&logo=google-gemini&logoColor=050706&labelColor=0A0E0C" alt="Paper AI Live" />
 </a>
-<a href="#-flagship-algothix-ventures">
-<img src="https://img.shields.io/badge/FIXQUE-WORKING_%2F%2F_HEALTHCARE-064E3B?style=for-the-badge&logo=heart-pulse&logoColor=6EE7B7&labelColor=0A0E0C" alt="FixQue" />
+<a href="https://github.com/Aditya-2709?tab=repositories" target="_blank">
+<img src="https://img.shields.io/badge/REPOSITORIES-EXPLORE-F4F7F5?style=for-the-badge&logo=github&logoColor=050706&labelColor=0A0E0C" alt="GitHub Repositories" />
 </a>
 </p>
 </div>
-⁠01 // FOUNDER_DOSSIER.sys⁠
-I am Aditya Gawande—a student founder, full-stack systems developer, and the founder of Algothix. Operating at the intersection of deep systems engineering and real-world product execution, I build ultra-lightweight, zero-bloat software across healthcare infrastructure, custom Linux distributions, and AI-driven edtech.
-￼ 🏥 Healthcare Infrastructure: Architecting FixQue, an end-to-end hospital booking, clinical documentation, privacy-scoped prescription routing, and split-billing platform.
-￼ 🐧 Operating Systems: Built Algothix OS (ALX), a terminal-first, multi-user Debian Linux distribution engineered to run smoothly on legacy laptops with 2–4 GB RAM and spinning hard drives.
-￼ 🧠 AI Assessment & EdTech: Created Paper AI, a free, phone-first exam generator and adaptive revision platform serving 90+ active students for JEE Main, JEE Advanced, NEET UG, and MHT-CET.
-￼ ⚛️ First-Principles Physics: Independently developing the Common Observer Hypothesis, exploring consciousness, fourth-dimensional continuity, and wave-particle duality.
-￼ 🥇 Championship Discipline: 2x National Gold Medalist, 2x State Gold Medalist, and All-Time District Gold Medalist in competitive Yoga—bringing unwavering focus and resilience to every system I ship.
-⁠02 // FLAGSHIP_ALGOTHIX_VENTURES⁠
+⁠01 // FOUNDER DOSSIER⁠
+I am Aditya Gawande—a student founder, full-stack systems developer, and the founder of Algothix. Operating at the intersection of deep systems engineering and real-world product execution, I build software engineered to solve high-friction problems cleanly across healthcare infrastructure, ultra-lightweight Linux operating environments, and AI-driven edtech.
+⁠02 // ALGOTHIX VENTURES & DEPLOYED SYSTEMS⁠
 <table>
 <tr>
 <td width="100%" colspan="2">
-<h4>🏥 01. FixQue — Unified Healthcare & Split-Billing Platform  <code>STATUS: WORKING</code></h4>
-An integrated hospital and clinic appointment booking, patient management, medical documentation, prescription, and split-billing platform connecting <b>Patients, Hospitals/Clinics, Doctors, and Medical Stores</b> in one unified digital ecosystem.
+<h4>🟢 SYS_01 // FixQue — Unified Healthcare & Split-Billing Platform</h4>
+<img src="https://img.shields.io/badge/STATUS-WORKING_(ACTIVE_DEVELOPMENT)-10B981?style=flat-square&labelColor=050706" alt="Status: Working" />
+<img src="https://img.shields.io/badge/ARCHITECTURE-4_ROLE_ISOLATED_PORTALS-0A0E0C?style=flat-square&color=34D399" alt="4 Portals" />
+<img src="https://img.shields.io/badge/PAYMENTS-UPI_%26_CARD_SPLIT_BILLING-0A0E0C?style=flat-square&color=F4F7F5" alt="Split Billing" />
+
+
+
+<strong>FixQue</strong> is an integrated hospital and clinic appointment booking, patient management, medical documentation, prescription, and billing platform that connects <strong>Patients, Hospitals/Clinics, Doctors, and Medical Stores</strong> through one unified digital system.
+
+
+
+<details>
+<summary><code>▸ EXPAND 4-PORTAL ARCHITECTURE & END-TO-END WORKFLOW</code></summary>
+
+
 <ul>
-<li><b>Patient Portal:</b> Discover hospitals/clinics, inspect provider details, check real-time appointment slots, book consultations, and pay separate hospital & pharmacy bills via UPI or card.</li>
-<li><b>Hospital & Clinic Dashboard:</b> Dedicated provider onboarding to monitor upcoming, completed, and cancelled bookings with instant confirm, cancel, and reschedule controls.</li>
-<li><b>Doctor Portal:</b> Access associated hospital patient records (name, age, history), log consultation records, issue digital prescriptions, generate independent hospital consultation bills, and route Rx directly to medical stores.</li>
-<li><b>Privacy-Scoped Medical Store Portal:</b> Receives <i>only</i> the prescribed medicines for that specific patient—never exposing full medical history—and generates a separate pharmacy bill.</li>
+<li><strong>Portal 01 — Patient Dashboard:</strong> Authenticate, discover hospitals/clinics, inspect provider info, check real-time slots, book appointments, and pay separate consultation & pharmacy bills via UPI or card.</li>
+<li><strong>Portal 02 — Hospital & Clinic Operations:</strong> Dedicated provider onboarding and dashboard to view upcoming, completed, and cancelled appointments with instant confirm, cancel, and reschedule controls.</li>
+<li><strong>Portal 03 — Doctor Portal:</strong> Access associated hospital patient directories (names, ages, prior health records), log new consultation records, generate digital prescriptions, issue separate hospital consultation bills, and route prescriptions directly to medical stores.</li>
+<li><strong>Portal 04 — Privacy-Scoped Medical Store:</strong> Receives strictly the prescribed medicine details for that specific patient—never exposing full medical history—and generates an independent pharmacy medicine bill.</li>
 </ul>
-<a href="https://github.com/Aditya-2709">
-<img src="https://img.shields.io/badge/EXPLORE_SOURCE-GITHUB-F4F7F5?style=flat-square&logo=github&logoColor=050706" alt="FixQue GitHub" />
-</a>
+</details>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<h4>🐧 02. Algothix OS (ALX)  <code>STATUS: COMPLETED</code></h4>
-A lightweight, Debian-based Linux distribution crafted for programmers. Terminal-first, multi-user, and tuned to run smoothly on old laptops with <b>2–4 GB of RAM and spinning HDDs</b>, while linking multiple ALX machines into one unified workspace.
-
-
-
-<a href="https://algothixos.vercel.app">
-<img src="https://img.shields.io/badge/LAUNCH_WEBSITE-algothixos.vercel.app-10B981?style=flat-square&logo=vercel&logoColor=050706" alt="ALX Website" />
+<h4>⚪ SYS_02 // Algothix OS (ALX)</h4>
+<img src="https://img.shields.io/badge/STATUS-COMPLETED-F4F7F5?style=flat-square&labelColor=050706" alt="Status: Completed" />
+<a href="https://algothixos.vercel.app" target="_blank">
+<img src="https://img.shields.io/badge/WEBSITE-algothixos.vercel.app-10B981?style=flat-square&labelColor=050706" alt="ALX Website" />
 </a>
-<a href="https://github.com/Aditya-2709">
-<img src="https://img.shields.io/badge/REPO-GITHUB-0A0E0C?style=flat-square&logo=github&logoColor=F4F7F5" alt="ALX Repo" />
-</a>
+
+
+
+A lightweight, <strong>Debian-based Linux distribution</strong> crafted for programmers. Terminal-first, multi-user, and tuned to run smoothly on legacy laptops with <strong>2 to 4 GB of RAM and spinning HDDs</strong>. Multiple ALX machines can link together as one unified workspace.
+
+
+
+<code>Debian Base</code> • <code>Terminal-First</code> • <code>2–4GB RAM Tuned</code> • <code>Multi-Node Workspace</code>
 </td>
 <td width="50%" valign="top">
-<h4>📝 03. Paper AI  <code>STATUS: LIVE v1 • v2 BUILDING</code></h4>
-<i>Generate. Practise. Evaluate. Improve.</i> A free, phone-first platform generating exam-style tests for <b>JEE Main, JEE Advanced, NEET UG & MHT-CET</b> with Google Gemini, serving <b>90+ active students</b>.
-<ul>
-<li><b>Live v1:</b> On-demand Gemini tests, timed exam UI, instant solutions, PDF export & mastery stats.</li>
-<li><b>Building v2:</b> Blind two-pass AI verification, Mistake Notebook, spaced repetition (1–60d) & Gemini Notebook export.</li>
-</ul>
-<a href="https://paperaitestgenerator.netlify.app">
-<img src="https://img.shields.io/badge/LIVE_APP-paperaitestgenerator-34D399?style=flat-square&logo=netlify&logoColor=050706" alt="Paper AI Live" />
+<h4>🟢 SYS_03 // Paper AI</h4>
+<img src="https://img.shields.io/badge/STATUS-LIVE_v1_%E2%80%A2_v2_BUILDING-10B981?style=flat-square&labelColor=050706" alt="Status: Live v1" />
+<a href="https://paperaitestgenerator.netlify.app" target="_blank">
+<img src="https://img.shields.io/badge/LIVE-paperaitestgenerator.netlify.app-34D399?style=flat-square&labelColor=050706" alt="Paper AI Live" />
 </a>
-<a href="https://github.com/Aditya-2709">
-<img src="https://img.shields.io/badge/REPO-GITHUB-0A0E0C?style=flat-square&logo=github&logoColor=F4F7F5" alt="Paper AI Repo" />
-</a>
+
+
+
+<strong>Generate. Practise. Evaluate. Improve.</strong> A free, phone-first AI exam platform for <strong>JEE Main, JEE Advanced, NEET UG, and MHT-CET</strong> serving 90+ active students on Firebase & Netlify.
+
+
+
+<details>
+<summary><code>▸ v1 LIVE vs v2 BUILDING</code></summary>
+
+
+<strong>v1 (Live):</strong> Gemini test generation, timed exam UI, math/chem rendering, instant scoring, PDF export, dark mode.
+
+<strong>v2 (Building):</strong> Blind two-pass AI verification, Mistake Notebook, spaced repetition (1–60 days), weak-topic tests, XP/streaks, and one-click Google Gemini Notebook export.
+</details>
 </td>
 </tr>
 </table>
-⁠03 // TECHNICAL_ARCHITECTURE_MATRIX⁠
+⁠03 // FULL-SPECTRUM ENGINEERING STACK⁠
 <div align="center">
-Domain
-Technologies & Systems
-Operating Systems & Core
+Systems & OS Engineering
 
-Frontend & 3D Graphics
 
-Backend, Cloud & AI
+
+Web, Cloud & AI Architecture
+
+
+
+
+
+
+
 
 
 </div>
-⁠04 // TELEMETRY_&_CONTRIBUTION_PULSE⁠
+⁠04 // GITHUB TELEMETRY & ACTIVITY MATRIX⁠
 <div align="center">
-<!-- CONTRIBUTION SNAKE ANIMATION (Emerald & Dark Void Palette) -->
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/platane/snk/output/github-contribution-grid-snake-dark.svg" />
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/platane/snk/output/github-contribution-grid-snake.svg" />
-<img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/platane/snk/output/github-contribution-grid-snake-dark.svg" />
-</picture>
-<!-- GITHUB STATS & TOP LANGUAGES IN OBSIDIAN + PHOSPHOR EMERALD THEME -->
-<p>
-<img height="175" src="https://github-readme-stats.vercel.app/api?username=Aditya-2709&show_icons=true&bg_color=050706&border_color=10B981&title_color=34D399&icon_color=10B981&text_color=F4F7F5&hide_rank=false" alt="Aditya's GitHub Stats" />
-<img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Aditya-2709&layout=compact&bg_color=050706&border_color=10B981&title_color=34D399&text_color=F4F7F5" alt="Top Languages" />
-</p>
-<p>
-<img src="https://streak-stats.demolab.com?user=Aditya-2709&background=050706&border=10B981&stroke=064E3B&ring=34D399&fire=10B981&currStreakNum=F4F7F5&sideNums=F4F7F5&currStreakLabel=34D399&sideLabels=94A39B&dates=94A39B" alt="GitHub Streak" />
-</p>
+<img height="165em" src="https://github-readme-stats.vercel.app/api?username=Aditya-2709&show_icons=true&bg_color=050706&title_color=34D399&text_color=F4F7F5&icon_color=10B981&border_color=10B981&border_radius=12&hide_rank=false" alt="Aditya's GitHub Stats" />
+<img height="165em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Aditya-2709&layout=compact&bg_color=050706&title_color=34D399&text_color=F4F7F5&border_color=10B981&border_radius=12" alt="Top Languages" />
+<img src="https://streak-stats.demolab.com?user=Aditya-2709&background=050706&border=10B981&stroke=10B981&ring=34D399&fire=10B981&currStreakNum=F4F7F5&sideNums=F4F7F5&currStreakLabel=34D399&sideLabels=94A39B&dates=94A39B&border_radius=12" alt="GitHub Streak" />
+<img width="98%" src="https://github-readme-activity-graph.vercel.app/graph?username=Aditya-2709&bg_color=050706&color=34D399&line=10B981&point=F4F7F5&area=true&area_color=10B981&hide_border=false&custom_title=ALGOTHIX%20CONTRIBUTION%20PULSE" alt="Contribution Graph" />
 </div>
-⁠05 // ECOSYSTEM_ENDPOINTS⁠
+⁠05 // CONNECT WITH ALGOTHIX⁠
 <div align="center">
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:10B981,55:064E3B,100:050706&height=95&section=footer" width="100%" alt="Footer Wave" />
+<a href="https://algothixos.vercel.app" target="_blank">
+<img src="https://img.shields.io/badge/Algothix_OS-algothixos.vercel.app-10B981?style=for-the-badge&logo=vercel&logoColor=050706&labelColor=0A0E0C" alt="Algothix OS" />
+</a>
+<a href="https://paperaitestgenerator.netlify.app" target="_blank">
+<img src="https://img.shields.io/badge/Paper_AI-paperaitestgenerator.netlify.app-34D399?style=for-the-badge&logo=netlify&logoColor=050706&labelColor=0A0E0C" alt="Paper AI" />
+</a>
+<a href="https://github.com/Aditya-2709" target="_blank">
+<img src="https://img.shields.io/badge/GitHub-Aditya--2709-F4F7F5?style=for-the-badge&logo=github&logoColor=050706&labelColor=0A0E0C" alt="GitHub" />
+</a>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:10B981,55:064E3B,100:050706&height=100&section=footer" alt="Footer Wave" />
 </div>
