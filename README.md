@@ -21,8 +21,9 @@ ADITYA // ALGOTHIX — DOT-MATRIX & PHOSPHOR-EMERALD GITHUB PROFILE README
 </a>
 </p>
 </div>
-⁠01 // FOUNDER DOSSIER⁠
+⁠01 // FOUNDER DOSSIER⁠ <br>
 I am Aditya Gawande—a student founder, full-stack systems developer, and the founder of Algothix. Operating at the intersection of deep systems engineering and real-world product execution, I build software engineered to solve high-friction problems cleanly across healthcare infrastructure, ultra-lightweight Linux operating environments, and AI-driven edtech.
+<br>
 ⁠02 // ALGOTHIX VENTURES & DEPLOYED SYSTEMS⁠
 <table>
 <tr>
