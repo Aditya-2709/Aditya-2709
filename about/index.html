@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Aditya Gawande — Founder Dossier & Journey | ADITYA // ALGOTHIX</title>
+    <meta name="description" content="Founder dossier and learning journey of Aditya Gawande — Class 11 STEM student, competitive Yogasana gold medalist, and founder of Algothix." />
+    <link rel="canonical" href="https://adityagawande.vercel.app/about" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="ADITYA // ALGOTHIX" />
+    <meta property="og:title" content="About Aditya Gawande — Founder Dossier & Journey | ADITYA // ALGOTHIX" />
+    <meta property="og:description" content="Founder dossier and learning journey of Aditya Gawande — Class 11 STEM student, competitive Yogasana gold medalist, and founder of Algothix." />
+    <meta property="og:url" content="https://adityagawande.vercel.app/about" />
+
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="About Aditya Gawande — Founder Dossier & Journey | ADITYA // ALGOTHIX" />
+    <meta name="twitter:description" content="Founder dossier and learning journey of Aditya Gawande — Class 11 STEM student, competitive Yogasana gold medalist, and founder of Algothix." />
+
+    <!-- Google Fonts: Syne, Space Grotesk, Inter, JetBrains Mono & Silkscreen -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js (r128) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Syne', 'Space Grotesk', 'sans-serif'],
+                        sans: ['Space Grotesk', 'Inter', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        pixel: ['Silkscreen', 'monospace'],
+                    },
+                    colors: {
+                        void: '#050706',
+                        obsidian: '#0A0E0C',
+                        elevated: '#0F1512',
+                        phosphor: {
+                            DEFAULT: '#10B981',
+                            light: '#34D399',
+                            glow: '#6EE7B7',
+                            dark: '#064E3B',
+                        },
+                        crisp: '#F4F7F5',
+                        mist: '#94A39B'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="bg-void text-crisp antialiased relative">
+
+    <!-- Interactive 2D Dot-Matrix Cursor & Click Ripple Canvas -->
+    <canvas id="interactive-dot-canvas" aria-hidden="true"></canvas>
+
+    <!-- Persistent Full-Viewport Scrollable 3D Dot-Matrix Sculpture Stage -->
+    <div id="three-scroll-stage" data-initial-shape="1" data-ambient-only="true" aria-hidden="true"></div>
+
+    
+
+    <!-- Subtle Ambient Emerald Glow Orbs -->
+    <div class="fixed top-[-14%] left-[-8%] w-[44vw] h-[44vw] rounded-full bg-phosphor/10 blur-[150px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-14%] right-[-8%] w-[40vw] h-[40vw] rounded-full bg-phosphor-dark/25 blur-[150px] pointer-events-none z-0"></div>
+
+    <!-- Scroll Progress Hairline -->
+    <div class="fixed top-0 left-0 right-0 h-[2px] bg-white/5 z-50">
+        <div id="scroll-progress" class="h-full bg-gradient-to-r from-phosphor-dark via-phosphor to-crisp w-0"></div>
+    </div>
+
+    <!-- Skip Link -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-phosphor focus:text-void focus:font-mono focus:text-xs focus:rounded-xl">
+        Skip to main content
+    </a>
+
+    <!-- Command Palette Modal (Ctrl+K / Cmd+K) -->
+    <div id="cmd-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-start justify-center pt-20 sm:pt-28 px-4" role="dialog" aria-modal="true" aria-labelledby="cmd-modal-title">
+        <div class="modal-panel w-full max-w-xl rounded-2xl border border-phosphor/45 bg-obsidian shadow-[0_0_55px_rgba(16,185,129,0.2)] overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-3.5 border-b border-white/10 bg-void/90">
+                <div class="flex items-center gap-2.5 flex-1">
+                    <span class="font-mono text-xs text-phosphor-light">&gt;_</span>
+                    <input
+                        type="text"
+                        id="cmd-input"
+                        placeholder="Jump to pages, FixQue, Algothix OS, Paper AI, Achievements..."
+                        class="w-full bg-transparent text-xs font-mono text-crisp placeholder-mist/50 focus:outline-none"
+                        aria-label="Portfolio command search"
+                    />
+                </div>
+                <button type="button" id="cmd-close-btn" class="px-2 py-1 rounded-lg border border-white/15 bg-white/5 font-mono text-[10px] text-mist hover:text-crisp">
+                    ESC
+                </button>
+            </div>
+            <div id="cmd-modal-title" class="sr-only">ADITYA // ALGOTHIX Navigation</div>
+            <div id="cmd-list" class="max-h-80 overflow-y-auto divide-y divide-white/10">
+                <a href="/" class="cmd-item w-full px-4 py-3 text-left flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div>
+                        <p class="font-sans font-semibold text-sm text-crisp">00 // Home — Overview &amp; 3D Scroll Sculpture</p>
+                        <p class="font-mono text-[11px] text-mist">Route: /</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-phosphor-light">PAGE</span>
+                </a>
+                <a href="/about" class="cmd-item w-full px-4 py-3 text-left flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div>
+                        <p class="font-sans font-semibold text-sm text-crisp">01 // About Aditya — Founder Dossier &amp; Journey</p>
+                        <p class="font-mono text-[11px] text-mist">Route: /about</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-mist">PAGE</span>
+                </a>
+                <a href="/projects" class="cmd-item w-full px-4 py-3 text-left flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div>
+                        <p class="font-sans font-semibold text-sm text-crisp">02 // Ventures — FixQue, Algothix OS (ALX) &amp; Paper AI</p>
+                        <p class="font-mono text-[11px] text-mist">Route: /projects</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-phosphor-light">SYSTEMS</span>
+                </a>
+                <a href="/achievements" class="cmd-item w-full px-4 py-3 text-left flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div>
+                        <p class="font-sans font-semibold text-sm text-crisp">03 // Achievements — Yoga Gold Medals &amp; Community</p>
+                        <p class="font-mono text-[11px] text-mist">Route: /achievements</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-mist">PAGE</span>
+                </a>
+                <a href="/interests" class="cmd-item w-full px-4 py-3 text-left flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div>
+                        <p class="font-sans font-semibold text-sm text-crisp">04 // Interests — AI, ECE, Systems &amp; Physics</p>
+                        <p class="font-mono text-[11px] text-mist">Route: /interests</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-mist">PAGE</span>
+                </a>
+                <a href="/contact" class="cmd-item w-full px-4 py-3 text-left flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div>
+                        <p class="font-sans font-semibold text-sm text-crisp">05 // Contact Terminal &amp; Ecosystem Nodes</p>
+                        <p class="font-mono text-[11px] text-mist">Route: /contact</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-mist">PAGE</span>
+                </a>
+                <a href="https://github.com/Aditya-2709" target="_blank" rel="noopener noreferrer" class="cmd-item w-full px-4 py-3 text-left flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div>
+                        <p class="font-sans font-semibold text-sm text-crisp">External // GitHub (github.com/Aditya-2709)</p>
+                        <p class="font-mono text-[11px] text-mist">Open Source Repositories</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-phosphor-light">GITHUB ↗</span>
+                </a>
+                <a href="https://algothixos.vercel.app" target="_blank" rel="noopener noreferrer" class="cmd-item w-full px-4 py-3 text-left flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div>
+                        <p class="font-sans font-semibold text-sm text-crisp">External // Algothix OS (ALX) Live</p>
+                        <p class="font-mono text-[11px] text-mist">https://algothixos.vercel.app</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-phosphor-light">LIVE ↗</span>
+                </a>
+                <a href="https://paperaitestgenerator.netlify.app" target="_blank" rel="noopener noreferrer" class="cmd-item w-full px-4 py-3 text-left flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div>
+                        <p class="font-sans font-semibold text-sm text-crisp">External // Paper AI Live Platform</p>
+                        <p class="font-mono text-[11px] text-mist">https://paperaitestgenerator.netlify.app</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-phosphor-light">LIVE ↗</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MINIMALIST GLASSMORPHIC NAVIGATION BAR -->
+    <header class="fixed top-3 left-1/2 -translate-x-1/2 w-[94%] max-w-6xl z-40 rounded-2xl border border-white/10 bg-obsidian/80 backdrop-blur-xl px-4 sm:px-6 py-3 shadow-[0_10px_36px_rgba(0,0,0,0.75)]">
+        <div class="flex items-center justify-between">
+            <!-- ADITYA // ALGOTHIX Dot-Matrix Monogram -->
+            <a href="/" class="flex items-center gap-3 group" aria-label="ADITYA // ALGOTHIX Home">
+                <div class="w-9 h-9 rounded-xl border border-phosphor/45 bg-phosphor/10 flex items-center justify-center group-hover:border-phosphor group-hover:bg-phosphor/20 transition-all">
+                    <svg class="w-5 h-5 text-crisp group-hover:text-phosphor-light transition-colors" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <circle cx="12" cy="4" r="1.6"/>
+                        <circle cx="9.5" cy="8" r="1.6"/>
+                        <circle cx="14.5" cy="8" r="1.6"/>
+                        <circle cx="7" cy="12" r="1.6"/>
+                        <circle cx="12" cy="12" r="1.6" class="text-phosphor-light"/>
+                        <circle cx="17" cy="12" r="1.6"/>
+                        <circle cx="5" cy="16" r="1.6"/>
+                        <circle cx="9.5" cy="16" r="1.6"/>
+                        <circle cx="14.5" cy="16" r="1.6"/>
+                        <circle cx="19" cy="16" r="1.6"/>
+                        <circle cx="3.5" cy="20" r="1.6"/>
+                        <circle cx="20.5" cy="20" r="1.6"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-pixel text-xs sm:text-sm tracking-widest text-crisp leading-none">ADITYA // ALGOTHIX</span>
+                    <span class="font-mono text-[10px] tracking-[0.2em] text-phosphor-light uppercase mt-1">STUDENT FOUNDER • ARCHITECT</span>
+                </div>
+            </a>
+
+            <!-- Desktop Multi-Page Navigation -->
+            <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-5 font-mono text-[11px] tracking-widest uppercase text-mist">
+                <a href="/" class="hover:text-crisp transition-colors">HOME</a>
+                <a href="/about" class="text-crisp border-b border-phosphor pb-0.5 transition-colors"><span class="text-phosphor">01.</span> ABOUT</a>
+                <a href="/projects" class="hover:text-crisp transition-colors"><span class="text-phosphor">02.</span> VENTURES</a>
+                <a href="/achievements" class="hover:text-crisp transition-colors"><span class="text-phosphor">03.</span> HONOURS</a>
+                <a href="/interests" class="hover:text-crisp transition-colors"><span class="text-phosphor">04.</span> INTERESTS</a>
+                <a href="/contact" class="hover:text-crisp transition-colors"><span class="text-phosphor">05.</span> CONTACT</a>
+            </nav>
+
+            <!-- Direct Command Palette + GitHub CTA & Mobile Toggle -->
+            <div class="flex items-center gap-2">
+                <button type="button" id="cmd-open-btn" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-white/15 bg-white/5 text-mist hover:text-crisp hover:border-phosphor font-mono text-[10px] transition-all" aria-label="Open Quick Navigation">
+                    <span>NAV</span>
+                    <kbd class="px-1.5 py-0.5 rounded bg-void border border-white/10 text-[9px] text-phosphor-light">⌘K</kbd>
+                </button>
+                <a href="https://github.com/Aditya-2709" target="_blank" rel="noopener noreferrer" class="btn-cyber inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-crisp text-void font-mono text-xs font-bold tracking-wider uppercase hover:bg-phosphor-light">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                    </svg>
+                    <span class="hidden sm:inline">GITHUB</span>
+                </a>
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl border border-white/15 bg-white/5 text-crisp hover:border-phosphor">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-3 pt-3 border-t border-white/10 flex flex-col gap-2 font-mono text-xs uppercase tracking-widest">
+            <a href="/" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-white/5 text-mist hover:text-crisp flex justify-between">
+                <span>00 // HOME</span><span class="text-phosphor">→</span>
+            </a>
+            <a href="/about" class="mobile-link py-2.5 px-3 rounded-xl bg-phosphor/15 text-phosphor-light border border-phosphor/35 flex justify-between">
+                <span>01 // ABOUT ADITYA</span><span class="text-phosphor">→</span>
+            </a>
+            <a href="/projects" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-white/5 text-mist hover:text-crisp flex justify-between">
+                <span>02 // ALGOTHIX VENTURES</span><span class="text-phosphor">→</span>
+            </a>
+            <a href="/achievements" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-white/5 text-mist hover:text-crisp flex justify-between">
+                <span>03 // ACHIEVEMENTS &amp; YOGA</span><span class="text-phosphor">→</span>
+            </a>
+            <a href="/interests" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-white/5 text-mist hover:text-crisp flex justify-between">
+                <span>04 // TECHNICAL INTERESTS</span><span class="text-phosphor">→</span>
+            </a>
+            <a href="/contact" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-white/5 text-mist hover:text-crisp flex justify-between">
+                <span>05 // INITIALIZE CONTACT</span><span>●</span>
+            </a>
+        </div>
+    </header>
+
+    
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-2">
+          <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider">
+              <a href="/" class="text-mist hover:text-crisp transition-colors">Home</a><span class="text-phosphor" aria-hidden="true">/</span><span class="text-phosphor-light" aria-current="page">About Aditya</span>
+            </nav>
+            <a href="/" class="font-mono text-[11px] uppercase tracking-wider text-mist hover:text-phosphor-light transition-colors">
+              &larr; BACK TO HOME
+            </a>
+          </div>
+        </div>
+        
+
+    
+    <main id="main-content" class="relative z-10 py-10 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="mb-12 space-y-4">
+            <div class="font-mono text-xs text-phosphor-light tracking-[0.24em] uppercase">
+                01 // FOUNDER DOSSIER &amp; LEARNING TRAJECTORY
+            </div>
+            <h1 class="font-display font-bold text-4xl sm:text-6xl text-crisp tracking-tight">
+                First Principles <span class="dot-matrix-title font-pixel text-3xl sm:text-5xl">&amp; Execution.</span>
+            </h1>
+            <p class="text-mist text-base sm:text-lg max-w-3xl leading-relaxed">
+                Student developer and technology builder from India—engineering practical systems across healthcare, operating systems, and AI edtech while pursuing STEM and theoretical physics curiosity.
+            </p>
+        </div>
+
+        <!-- Portrait Slot + Detailed Narrative -->
+        <div class="reveal-node grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
+            <div class="lg:col-span-4 space-y-5">
+                <div class="rounded-3xl border border-white/15 bg-halftone-surface p-5 halftone-card">
+                    <div class="relative z-10 space-y-4">
+                        <div class="aspect-[4/5] w-full rounded-2xl border border-dashed border-phosphor/45 bg-void/90 bg-dot-matrix flex flex-col items-center justify-center p-6 text-center">
+                            <img src="founder.jpg">
+                        </div>
+                        <div class="space-y-2 font-mono text-xs">
+                            <div class="p-3 rounded-xl bg-void/90 border border-white/10 flex justify-between">
+                                <span class="text-mist">ROLE</span>
+                                <span class="text-crisp">Founder, Algothix</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-8 rounded-3xl border border-white/10 bg-halftone-surface p-6 sm:p-9 halftone-card scanline-sweep flex flex-col justify-between">
+                <div class="relative z-10 space-y-5 text-mist text-base leading-relaxed">
+                    <p class="text-crisp text-lg sm:text-xl font-medium leading-snug">
+                        I am <span class="text-phosphor-light font-semibold">Aditya Gawande</span>—a student from India, systems &amp; full-stack developer, and founder of <a href="https://algothix.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-crisp underline decoration-phosphor/60 underline-offset-4 hover:text-phosphor-light">Algothix</a>.
+                    </p>
+                    <p>
+                        Rather than limiting myself to classroom theory, I enjoy designing and shipping practical software products that solve real-world problems. Through <strong class="text-crisp">Algothix</strong> (an independent, founder-led, pre-incorporation technology initiative), I build unified healthcare booking &amp; split-billing infrastructure with <strong class="text-crisp">FixQue</strong>, ultra-lightweight Linux computing environments via <strong class="text-crisp">Algothix OS (ALX)</strong>, and accessible AI exam preparation through <strong class="text-crisp">Paper AI</strong>.
+                    </p>
+                    <p>
+                        Academically, I am a <span class="text-crisp font-medium">Class 11 STEM student (Physics, Chemistry, Mathematics)</span> preparing for JEE and undergraduate engineering pathways, with a primary academic direction of interest in <span class="text-phosphor-light font-medium">Electronics and Communication Engineering (ECE)</span>—drawn to the intersection of Artificial Intelligence, electronics, computer systems, and space-related technology.
+                    </p>
+                    <p>
+                        My fascination with fundamental physics has also led me to independently explore the <span class="text-phosphor-light font-medium">Common Observer Hypothesis</span>—a conceptual theoretical physics framework investigating consciousness, fourth-dimensional temporal continuity, and wave-particle duality.
+                    </p>
+                    <p>
+                        Off the keyboard, competitive athletics anchor my focus: as a <span class="text-crisp font-medium">2x National Gold Medalist, 2x State Gold Medalist, and All-Time District Gold Medalist in competitive Yoga</span>, I apply daily discipline and calm precision to engineering and research.
+                    </p>
+                </div>
+
+                <div class="relative z-10 mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
+                    <span class="text-phosphor-light">CONTINUOUSLY LEARNING • EXPERIMENTING • BUILDING</span>
+                    <a href="/projects" class="text-crisp hover:text-phosphor-light underline underline-offset-4">Inspect Deployed Systems →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Journey Timeline -->
+        <div id="journey" class="reveal-node rounded-3xl border border-white/15 bg-halftone-surface p-6 sm:p-10 scroll-mt-28">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b border-white/10">
+                <div>
+                    <div class="font-mono text-xs text-phosphor-light tracking-[0.24em] uppercase mb-1.5">
+                        DEVELOPMENT TRAJECTORY
+                    </div>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-crisp">
+                        Learning &amp; Building Journey
+                    </h2>
+                </div>
+                <span class="font-mono text-[11px] text-mist">EDITABLE MILESTONE LOG</span>
+            </div>
+
+            <div class="relative border-l-2 border-phosphor/40 ml-3 sm:ml-5 space-y-7 pl-7 sm:pl-10">
+                <div class="relative">
+                    <span class="absolute -left-[35px] sm:-left-[47px] top-2 w-3.5 h-3.5 rounded-full bg-phosphor-light animate-phosphor"></span>
+                    <div class="p-5 rounded-2xl bg-void/90 border border-white/10 hover:border-phosphor/45 transition-colors">
+                        <span class="font-mono text-[10px] text-phosphor-light uppercase">[STAGE 01 // EDITABLE DATE PLACEHOLDER]</span>
+                        <h3 class="font-sans font-bold text-lg text-crisp mt-1">Early Interest in Learning, Science &amp; Discipline</h3>
+                        <p class="text-xs sm:text-sm text-mist mt-1.5 leading-relaxed">
+                            Developing foundational curiosity in mathematics, physics, computing, and disciplined Yogasana practice beginning during school years.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <span class="absolute -left-[35px] sm:-left-[47px] top-2 w-3.5 h-3.5 rounded-full bg-crisp"></span>
+                    <div class="p-5 rounded-2xl bg-void/90 border border-white/10 hover:border-phosphor/45 transition-colors">
+                        <span class="font-mono text-[10px] text-phosphor-light uppercase">[STAGE 02 // EDITABLE DATE PLACEHOLDER]</span>
+                        <h3 class="font-sans font-bold text-lg text-crisp mt-1">Systems Programming, Linux &amp; Full-Stack Skills</h3>
+                        <p class="text-xs sm:text-sm text-mist mt-1.5 leading-relaxed">
+                            Mastering Linux environments, shell engineering, web application architecture, cloud services, and applied Artificial Intelligence through hands-on experimentation.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <span class="absolute -left-[35px] sm:-left-[47px] top-2 w-3.5 h-3.5 rounded-full bg-phosphor-light"></span>
+                    <div class="p-5 rounded-2xl bg-void/90 border border-white/10 hover:border-phosphor/45 transition-colors">
+                        <span class="font-mono text-[10px] text-phosphor-light uppercase">[STAGE 03 // EDITABLE DATE PLACEHOLDER]</span>
+                        <h3 class="font-sans font-bold text-lg text-crisp mt-1">Shipping Paper AI &amp; Algothix OS (ALX)</h3>
+                        <p class="text-xs sm:text-sm text-mist mt-1.5 leading-relaxed">
+                            Launching Paper AI for 90+ active students preparing for JEE Main, JEE Advanced, NEET UG, and MHT-CET, and completing Algothix OS (ALX) for 2–4 GB RAM programmer workstations.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <span class="absolute -left-[35px] sm:-left-[47px] top-2 w-3.5 h-3.5 rounded-full bg-phosphor-light"></span>
+                    <div class="p-5 rounded-2xl bg-void/90 border border-white/10 hover:border-phosphor/45 transition-colors">
+                        <span class="font-mono text-[10px] text-phosphor-light uppercase">[STAGE 04 // EDITABLE DATE PLACEHOLDER]</span>
+                        <h3 class="font-sans font-bold text-lg text-crisp mt-1">Establishing Algothix &amp; Building FixQue</h3>
+                        <p class="text-xs sm:text-sm text-mist mt-1.5 leading-relaxed">
+                            Founding Algothix as an independent, pre-incorporation technology initiative and actively developing FixQue's 4-portal healthcare and split-billing platform alongside Paper AI v2.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <span class="absolute -left-[35px] sm:-left-[47px] top-2 w-3.5 h-3.5 rounded-full bg-mist"></span>
+                    <div class="p-5 rounded-2xl bg-void/90 border border-white/10 hover:border-phosphor/45 transition-colors">
+                        <span class="font-mono text-[10px] text-phosphor-light uppercase">[STAGE 05 // ONGOING &amp; FUTURE DIRECTION]</span>
+                        <h3 class="font-sans font-bold text-lg text-crisp mt-1">Electronics &amp; Communication Engineering &amp; Research</h3>
+                        <p class="text-xs sm:text-sm text-mist mt-1.5 leading-relaxed">
+                            Advancing toward undergraduate studies in Electronics and Communication Engineering while continuing independent exploration across AI, systems software, space technology, and theoretical physics.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 border-t border-white/10 bg-obsidian/95 py-12 px-4 sm:px-6 mt-auto">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-3">
+                        <span class="w-2.5 h-2.5 rounded-full bg-phosphor animate-phosphor"></span>
+                        <span class="font-pixel text-xs sm:text-sm tracking-widest text-crisp">ADITYA // ALGOTHIX</span>
+                    </div>
+                    <p class="font-mono text-xs text-mist">
+                        Student Founder • Systems &amp; Full-Stack Developer • Founder of Algothix
+                    </p>
+                </div>
+
+                <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-mist uppercase">
+                    <a href="/" class="hover:text-phosphor-light transition-colors">Home</a>
+                    <a href="/about" class="hover:text-phosphor-light transition-colors">About</a>
+                    <a href="/projects" class="hover:text-phosphor-light transition-colors">Ventures</a>
+                    <a href="/achievements" class="hover:text-phosphor-light transition-colors">Achievements</a>
+                    <a href="/interests" class="hover:text-phosphor-light transition-colors">Interests</a>
+                    <a href="/contact" class="hover:text-phosphor-light transition-colors">Contact</a>
+                </nav>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-mist">
+                <div class="flex flex-wrap items-center justify-center gap-5">
+                    <a href="https://github.com/Aditya-2709" target="_blank" rel="noopener noreferrer" class="hover:text-phosphor-light transition-colors">GitHub ↗</a>
+                    <a href="https://algothix.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-phosphor-light transition-colors">Algothix ↗</a>
+                    <a href="https://algothixos.vercel.app" target="_blank" rel="noopener noreferrer" class="hover:text-phosphor-light transition-colors">Algothix OS ↗</a>
+                    <a href="https://paperaitestgenerator.netlify.app" target="_blank" rel="noopener noreferrer" class="hover:text-phosphor-light transition-colors">Paper AI ↗</a>
+                </div>
+                <div>
+                    © 2026 Aditya Gawande. All Systems Operational.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    
+
+    <script src="../assets/js/site-config.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/three-scroll-sculpture.js"></script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+/* ============================================================================
+   ADITYA // ALGOTHIX — VOID BLACK & PHOSPHOR EMERALD DOT-MATRIX DESIGN SYSTEM
+   Fonts: Syne (Display), Space Grotesk (Sans), Inter (Body),
+          JetBrains Mono (Mono), Silkscreen (Pixel / Dot-Matrix)
+   ============================================================================ */
+:root {
+  color-scheme: dark;
+  --bg-void: #050706;
+  --surface-obsidian: #0A0E0C;
+  --surface-elevated: #0F1512;
+  --text-crisp: #F4F7F5;
+  --text-mist: #94A39B;
+  --accent-emerald: #10B981;
+  --accent-light: #34D399;
+  --accent-glow: #6EE7B7;
+  --accent-dark: #064E3B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--text-crisp);
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-crisp);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+::selection {
+  background: rgba(16, 185, 129, 0.35);
+  color: #F4F7F5;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050706;
+}
+::-webkit-scrollbar-thumb {
+  background: #1B2822;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #10B981;
+}
+
+/* Dot Matrix & Halftone Patterns */
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(244, 247, 245, 0.13) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.bg-dot-matrix-emerald {
+  background-image: radial-gradient(rgba(16, 185, 129, 0.22) 1.25px, transparent 1.25px);
+  background-size: 16px 16px;
+}
+
+.bg-halftone-surface {
+  background-color: rgba(10, 14, 12, 0.85);
+  background-image: radial-gradient(rgba(16, 185, 129, 0.11) 1px, transparent 1px);
+  background-size: 12px 12px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Halftone Hover Overlay */
+.halftone-card {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.halftone-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(52, 211, 153, 0.2) 1.5px, transparent 1.5px);
+  background-size: 8px 8px;
+  opacity: 0;
+  transition: opacity 0.45s ease, transform 0.6s ease;
+  transform: scale(1.04);
+  pointer-events: none;
+  z-index: 1;
+}
+.halftone-card:hover {
+  border-color: rgba(52, 211, 153, 0.48);
+  box-shadow: 0 12px 44px -10px rgba(16, 185, 129, 0.18);
+}
+.halftone-card:hover::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Scanline Top Border Sweep */
+.scanline-sweep {
+  position: relative;
+}
+.scanline-sweep::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 55%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #34D399, #F4F7F5, transparent);
+  transition: left 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+}
+.scanline-sweep:hover::after {
+  left: 145%;
+}
+
+/* Dot Matrix Display Typography */
+.dot-matrix-title {
+  background-image: radial-gradient(circle, #F4F7F5 1.45px, transparent 1.55px);
+  background-size: 4px 4px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(16, 185, 129, 0.22));
+}
+
+/* Scroll Reveal Stagger */
+.reveal-node {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  filter: blur(4px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-node.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* Phosphor Pulse Animation */
+@keyframes phosphorPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+}
+.animate-phosphor {
+  animation: phosphorPulse 2.2s infinite;
+}
+
+/* Button Tactile Glow */
+.btn-cyber {
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-cyber:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.32);
+}
+.btn-cyber:active {
+  transform: translateY(0);
+}
+
+/* Fixed Interactive 2D Dot Canvas */
+#interactive-dot-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Fixed Full-Viewport Scrollable 3D Stage */
+#three-scroll-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#three-scroll-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+}
+
+/* Modal Backdrop Transition */
+.modal-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-panel {
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.modal-backdrop.open .modal-panel {
+  transform: translateY(0) scale(1);
+}
+
+:focus-visible {
+  outline: 2px solid #34D399;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-phosphor {
+    animation: none !important;
+  }
+  .reveal-node {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}

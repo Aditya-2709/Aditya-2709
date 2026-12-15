@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ventures & Projects — FixQue, Algothix OS & Paper AI | ADITYA // ALGOTHIX</title>
+    <meta name="description" content="Explore Aditya Gawande's deployed software systems: FixQue healthcare platform, Algothix OS (ALX) Linux distro, and Paper AI." />
+    <link rel="canonical" href="https://adityagawande.vercel.app/projects" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="ADITYA // ALGOTHIX" />
+    <meta property="og:title" content="Ventures & Projects — FixQue, Algothix OS & Paper AI | ADITYA // ALGOTHIX" />
+    <meta property="og:description" content="Explore Aditya Gawande's deployed software systems: FixQue healthcare platform, Algothix OS (ALX) Linux distro, and Paper AI." />
+    <meta property="og:url" content="https://adityagawande.vercel.app/projects" />
+
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Ventures & Projects — FixQue, Algothix OS & Paper AI | ADITYA // ALGOTHIX" />
+    <meta name="twitter:description" content="Explore Aditya Gawande's deployed software systems: FixQue healthcare platform, Algothix OS (ALX) Linux distro, and Paper AI." />
+
+    <!-- Google Fonts: Syne, Space Grotesk, Inter, JetBrains Mono & Silkscreen -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js (r128) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Syne', 'Space Grotesk', 'sans-serif'],
+                        sans: ['Space Grotesk', 'Inter', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        pixel: ['Silkscreen', 'monospace'],
+                    },
+                    colors: {
+                        void: '#050706',
+                        obsidian: '#0A0E0C',
+                        elevated: '#0F1512',
+                        phosphor: {
+                            DEFAULT: '#10B981',
+                            light: '#34D399',
+                            glow: '#6EE7B7',
+                            dark: '#064E3B',
+                        },
+                        crisp: '#F4F7F5',
+                        mist: '#94A39B'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="bg-void text-crisp antialiased relative">
+
+    <!-- Interactive 2D Dot-Matrix Cursor & Click Ripple Canvas -->
+    <canvas id="interactive-dot-canvas" aria-hidden="true"></canvas>
+
+    <!-- Persistent Full-Viewport Scrollable 3D Dot-Matrix Sculpture Stage -->
+    <div id="three-scroll-stage" data-initial-shape="2" data-ambient-only="true" aria-hidden="true"></div>
+
+    
+
+    <!-- Subtle Ambient Emerald Glow Orbs -->
+    <div class="fixed top-[-14%] left-[-8%] w-[44vw] h-[44vw] rounded-full bg-phosphor/10 blur-[150px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-14%] right-[-8%] w-[40vw] h-[40vw] rounded-full bg-phosphor-dark/25 blur-[150px] pointer-events-none z-0"></div>
+
+    <!-- Scroll Progress Hairline -->
+    <div class="fixed top-0 left-0 right-0 h-[2px] bg-white/5 z-50">
+        <div id="scroll-progress" class="h-full bg-gradient-to-r from-phosphor-dark via-phosphor to-crisp w-0"></div>
+    </div>
+
+    <!-- Skip Link -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-phosphor focus:text-void focus:font-mono focus:text-xs focus:rounded-xl">
+        Skip to main content
+    </a>
+
+    <!-- Command Palette Modal (Ctrl+K / Cmd+K) -->
+    <div id="cmd-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-start justify-center pt-20 sm:pt-28 px-4" role="dialog" aria-modal="true" aria-labelledby="cmd-modal-title">
+        <div class="modal-panel w-full max-w-xl rounded-2xl border border-phosphor/45 bg-obsidian shadow-[0_0_55px_rgba(16,185,129,0.2)] overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-3.5 border-b border-white/10 bg-void/90">
+                <div class="flex items-center gap-2.5 flex-1">
+                    <span class="font-mono text-xs text-phosphor-light">&gt;_</span>
+                    <input
+                        type="text"
+                        id="cmd-input"
+                        placeholder="Jump to pages, FixQue, Algothix OS, Paper AI, Achievements..."
+                        class="w-full bg-transparent text-xs font-mono text-crisp placeholder-mist/50 focus:outline-none"
+                        aria-label="Portfolio command search"
+                    />
+                </div>
+                <button type="button" id="cmd-close-btn" class="px-2 py-1 rounded-lg border border-white/15 bg-white/5 font-mono text-[10px] text-mist hover:text-crisp">
+                    ESC
+                </button>
+            </div>
+            <div id="cmd-modal-title" class="sr-only">ADITYA // ALGOTHIX Navigation</div>
+            <div id="cmd-list" class="max-h-80 overflow-y-auto divide-y divide-white/10">
+                <a href="/" class="cmd-item w-full px-4 py-3 text-left flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div>
+                        <p class="font-sans font-semibold text-sm text-crisp">00 // Home — Overview &amp; 3D Scroll Sculpture</p>
+                        <p class="font-mono text-[11px] text-mist">Route: /</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-phosphor-light">PAGE</span>
+                </a>
+                <a href="/about" class="cmd-item w-full px-4 py-3 text-left flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div>
+                        <p class="font-sans font-semibold text-sm text-crisp">01 // About Aditya — Founder Dossier &amp; Journey</p>
+                        <p class="font-mono text-[11px] text-mist">Route: /about</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-mist">PAGE</span>
+                </a>
+                <a href="/projects" class="cmd-item w-full px-4 py-3 text-left flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div>
+                        <p class="font-sans font-semibold text-sm text-crisp">02 // Ventures — FixQue, Algothix OS (ALX) &amp; Paper AI</p>
+                        <p class="font-mono text-[11px] text-mist">Route: /projects</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-phosphor-light">SYSTEMS</span>
+                </a>
+                <a href="/achievements" class="cmd-item w-full px-4 py-3 text-left flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div>
+                        <p class="font-sans font-semibold text-sm text-crisp">03 // Achievements — Yoga Gold Medals &amp; Community</p>
+                        <p class="font-mono text-[11px] text-mist">Route: /achievements</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-mist">PAGE</span>
+                </a>
+                <a href="/interests" class="cmd-item w-full px-4 py-3 text-left flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div>
+                        <p class="font-sans font-semibold text-sm text-crisp">04 // Interests — AI, ECE, Systems &amp; Physics</p>
+                        <p class="font-mono text-[11px] text-mist">Route: /interests</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-mist">PAGE</span>
+                </a>
+                <a href="/contact" class="cmd-item w-full px-4 py-3 text-left flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div>
+                        <p class="font-sans font-semibold text-sm text-crisp">05 // Contact Terminal &amp; Ecosystem Nodes</p>
+                        <p class="font-mono text-[11px] text-mist">Route: /contact</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-mist">PAGE</span>
+                </a>
+                <a href="https://github.com/Aditya-2709" target="_blank" rel="noopener noreferrer" class="cmd-item w-full px-4 py-3 text-left flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div>
+                        <p class="font-sans font-semibold text-sm text-crisp">External // GitHub (github.com/Aditya-2709)</p>
+                        <p class="font-mono text-[11px] text-mist">Open Source Repositories</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-phosphor-light">GITHUB ↗</span>
+                </a>
+                <a href="https://algothixos.vercel.app" target="_blank" rel="noopener noreferrer" class="cmd-item w-full px-4 py-3 text-left flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div>
+                        <p class="font-sans font-semibold text-sm text-crisp">External // Algothix OS (ALX) Live</p>
+                        <p class="font-mono text-[11px] text-mist">https://algothixos.vercel.app</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-phosphor-light">LIVE ↗</span>
+                </a>
+                <a href="https://paperaitestgenerator.netlify.app" target="_blank" rel="noopener noreferrer" class="cmd-item w-full px-4 py-3 text-left flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div>
+                        <p class="font-sans font-semibold text-sm text-crisp">External // Paper AI Live Platform</p>
+                        <p class="font-mono text-[11px] text-mist">https://paperaitestgenerator.netlify.app</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-phosphor-light">LIVE ↗</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MINIMALIST GLASSMORPHIC NAVIGATION BAR -->
+    <header class="fixed top-3 left-1/2 -translate-x-1/2 w-[94%] max-w-6xl z-40 rounded-2xl border border-white/10 bg-obsidian/80 backdrop-blur-xl px-4 sm:px-6 py-3 shadow-[0_10px_36px_rgba(0,0,0,0.75)]">
+        <div class="flex items-center justify-between">
+            <!-- ADITYA // ALGOTHIX Dot-Matrix Monogram -->
+            <a href="/" class="flex items-center gap-3 group" aria-label="ADITYA // ALGOTHIX Home">
+                <div class="w-9 h-9 rounded-xl border border-phosphor/45 bg-phosphor/10 flex items-center justify-center group-hover:border-phosphor group-hover:bg-phosphor/20 transition-all">
+                    <svg class="w-5 h-5 text-crisp group-hover:text-phosphor-light transition-colors" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <circle cx="12" cy="4" r="1.6"/>
+                        <circle cx="9.5" cy="8" r="1.6"/>
+                        <circle cx="14.5" cy="8" r="1.6"/>
+                        <circle cx="7" cy="12" r="1.6"/>
+                        <circle cx="12" cy="12" r="1.6" class="text-phosphor-light"/>
+                        <circle cx="17" cy="12" r="1.6"/>
+                        <circle cx="5" cy="16" r="1.6"/>
+                        <circle cx="9.5" cy="16" r="1.6"/>
+                        <circle cx="14.5" cy="16" r="1.6"/>
+                        <circle cx="19" cy="16" r="1.6"/>
+                        <circle cx="3.5" cy="20" r="1.6"/>
+                        <circle cx="20.5" cy="20" r="1.6"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-pixel text-xs sm:text-sm tracking-widest text-crisp leading-none">ADITYA // ALGOTHIX</span>
+                    <span class="font-mono text-[10px] tracking-[0.2em] text-phosphor-light uppercase mt-1">STUDENT FOUNDER • ARCHITECT</span>
+                </div>
+            </a>
+
+            <!-- Desktop Multi-Page Navigation -->
+            <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-5 font-mono text-[11px] tracking-widest uppercase text-mist">
+                <a href="/" class="hover:text-crisp transition-colors">HOME</a>
+                <a href="/about" class="hover:text-crisp transition-colors"><span class="text-phosphor">01.</span> ABOUT</a>
+                <a href="/projects" class="text-crisp border-b border-phosphor pb-0.5 transition-colors"><span class="text-phosphor">02.</span> VENTURES</a>
+                <a href="/achievements" class="hover:text-crisp transition-colors"><span class="text-phosphor">03.</span> HONOURS</a>
+                <a href="/interests" class="hover:text-crisp transition-colors"><span class="text-phosphor">04.</span> INTERESTS</a>
+                <a href="/contact" class="hover:text-crisp transition-colors"><span class="text-phosphor">05.</span> CONTACT</a>
+            </nav>
+
+            <!-- Direct Command Palette + GitHub CTA & Mobile Toggle -->
+            <div class="flex items-center gap-2">
+                <button type="button" id="cmd-open-btn" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-white/15 bg-white/5 text-mist hover:text-crisp hover:border-phosphor font-mono text-[10px] transition-all" aria-label="Open Quick Navigation">
+                    <span>NAV</span>
+                    <kbd class="px-1.5 py-0.5 rounded bg-void border border-white/10 text-[9px] text-phosphor-light">⌘K</kbd>
+                </button>
+                <a href="https://github.com/Aditya-2709" target="_blank" rel="noopener noreferrer" class="btn-cyber inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-crisp text-void font-mono text-xs font-bold tracking-wider uppercase hover:bg-phosphor-light">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                    </svg>
+                    <span class="hidden sm:inline">GITHUB</span>
+                </a>
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl border border-white/15 bg-white/5 text-crisp hover:border-phosphor">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-3 pt-3 border-t border-white/10 flex flex-col gap-2 font-mono text-xs uppercase tracking-widest">
+            <a href="/" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-white/5 text-mist hover:text-crisp flex justify-between">
+                <span>00 // HOME</span><span class="text-phosphor">→</span>
+            </a>
+            <a href="/about" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-white/5 text-mist hover:text-crisp flex justify-between">
+                <span>01 // ABOUT ADITYA</span><span class="text-phosphor">→</span>
+            </a>
+            <a href="/projects" class="mobile-link py-2.5 px-3 rounded-xl bg-phosphor/15 text-phosphor-light border border-phosphor/35 flex justify-between">
+                <span>02 // ALGOTHIX VENTURES</span><span class="text-phosphor">→</span>
+            </a>
+            <a href="/achievements" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-white/5 text-mist hover:text-crisp flex justify-between">
+                <span>03 // ACHIEVEMENTS &amp; YOGA</span><span class="text-phosphor">→</span>
+            </a>
+            <a href="/interests" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-white/5 text-mist hover:text-crisp flex justify-between">
+                <span>04 // TECHNICAL INTERESTS</span><span class="text-phosphor">→</span>
+            </a>
+            <a href="/contact" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-white/5 text-mist hover:text-crisp flex justify-between">
+                <span>05 // INITIALIZE CONTACT</span><span>●</span>
+            </a>
+        </div>
+    </header>
+
+    
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-2">
+          <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider">
+              <a href="/" class="text-mist hover:text-crisp transition-colors">Home</a><span class="text-phosphor" aria-hidden="true">/</span><span class="text-phosphor-light" aria-current="page">Ventures & Projects</span>
+            </nav>
+            <a href="/" class="font-mono text-[11px] uppercase tracking-wider text-mist hover:text-phosphor-light transition-colors">
+              &larr; BACK TO HOME
+            </a>
+          </div>
+        </div>
+        
+
+    
+    <main id="main-content" class="relative z-10 py-10 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="mb-12 space-y-4">
+            <div class="font-mono text-xs text-phosphor-light tracking-[0.24em] uppercase">
+                02 // DEPLOYED SYSTEMS, OS &amp; INITIATIVE
+            </div>
+            <h1 class="font-display font-bold text-4xl sm:text-6xl text-crisp tracking-tight">
+                Algothix <span class="dot-matrix-title font-pixel text-3xl sm:text-5xl">Ventures.</span>
+            </h1>
+            <p class="text-mist text-base sm:text-lg max-w-3xl leading-relaxed">
+                Complete technical breakdown of my flagship software systems—FixQue, Algothix OS (ALX), and Paper AI—and the Algothix technology initiative.
+            </p>
+        </div>
+
+        <div class="space-y-10 mb-16">
+            <!-- PROJECT 1: FIXQUE -->
+            <article id="fixque" class="reveal-node rounded-3xl border border-phosphor/40 bg-halftone-surface p-6 sm:p-9 halftone-card scanline-sweep shadow-[0_0_45px_rgba(16,185,129,0.09)] scroll-mt-28">
+                <div class="relative z-10">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-3 mb-2">
+                                <span class="font-mono text-xs text-mist tracking-widest">SYS_01 // HEALTHCARE INFRASTRUCTURE</span>
+                                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-phosphor/15 border border-phosphor/50 text-phosphor-light font-mono text-xs font-bold tracking-wider">
+                                    <span class="w-2 h-2 rounded-full bg-phosphor-light animate-phosphor"></span>
+                                    STATUS: WORKING (ACTIVE DEVELOPMENT)
+                                </span>
+                            </div>
+                            <h2 class="font-display font-bold text-2xl sm:text-4xl text-crisp">
+                                FixQue — Unified Healthcare &amp; Split-Billing Platform
+                            </h2>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 shrink-0">
+                            <button type="button" data-open-modal="modal-fixque" class="btn-cyber px-4 py-2.5 rounded-xl bg-phosphor text-void font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2 hover:bg-phosphor-light">
+                                <span>DEEP-DIVE WORKFLOW</span>
+                                <span>⊞</span>
+                            </button>
+                            <a href="https://github.com/Aditya-2709" target="_blank" rel="noopener noreferrer" class="btn-cyber px-4 py-2.5 rounded-xl border border-white/20 bg-void/90 text-crisp font-mono text-xs font-semibold uppercase tracking-wider flex items-center gap-2 hover:border-phosphor hover:text-phosphor-light">
+                                <span>GITHUB REPOSITORY</span>
+                                <span>↗</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <p class="mt-6 text-mist text-sm sm:text-base leading-relaxed">
+                        <strong class="text-crisp">FixQue</strong> is an integrated hospital and clinic appointment booking, patient management, medical documentation, prescription, and split-billing platform that connects <span class="text-crisp">Patients, Hospitals/Clinics, Doctors, and Medical Stores</span> through one unified digital system. FixQue digitizes the complete end-to-end healthcare journey—from discovering a provider and booking a slot to consultation documentation, privacy-scoped prescription routing, independent hospital vs. pharmacy billing, and UPI/card payments.
+                    </p>
+
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="p-4 rounded-2xl bg-void/90 border border-white/10 hover:border-phosphor/45 transition-colors">
+                            <div class="font-mono text-[10px] text-phosphor-light uppercase tracking-widest mb-1.5">PORTAL 01 // PATIENT</div>
+                            <h3 class="font-sans font-bold text-base text-crisp mb-2">Discovery, Slots &amp; Billing</h3>
+                            <p class="text-xs text-mist leading-relaxed">
+                                Authenticate into a personal dashboard to discover hospitals/clinics, inspect provider info, check real-time slots, book appointments, and pay separate consultation &amp; pharmacy bills via UPI or card.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-void/90 border border-white/10 hover:border-phosphor/45 transition-colors">
+                            <div class="font-mono text-[10px] text-phosphor-light uppercase tracking-widest mb-1.5">PORTAL 02 // HOSPITAL</div>
+                            <h3 class="font-sans font-bold text-base text-crisp mb-2">Provider Operations</h3>
+                            <p class="text-xs text-mist leading-relaxed">
+                                Dedicated provider onboarding and hospital dashboard to monitor upcoming, completed, and cancelled bookings with instant confirm, cancel, and reschedule controls.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-void/90 border border-white/10 hover:border-phosphor/45 transition-colors">
+                            <div class="font-mono text-[10px] text-phosphor-light uppercase tracking-widest mb-1.5">PORTAL 03 // DOCTOR</div>
+                            <h3 class="font-sans font-bold text-base text-crisp mb-2">Clinical Records &amp; Rx</h3>
+                            <p class="text-xs text-mist leading-relaxed">
+                                View associated hospital patient records (name, age, history), log consultation notes, generate digital prescriptions, issue separate hospital consultation bills, and route Rx directly to medical stores.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-void/90 border border-white/10 hover:border-phosphor/45 transition-colors">
+                            <div class="font-mono text-[10px] text-phosphor-light uppercase tracking-widest mb-1.5">PORTAL 04 // PHARMACY</div>
+                            <h3 class="font-sans font-bold text-base text-crisp mb-2">Privacy-Scoped Dispensing</h3>
+                            <p class="text-xs text-mist leading-relaxed">
+                                Receives strictly the prescribed medicines for that specific patient—never exposing full medical history—and generates an independent pharmacy medicine bill.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROJECT 2: ALGOTHIX OS (ALX) -->
+            <article id="alx" class="reveal-node rounded-3xl border border-white/15 bg-halftone-surface p-6 sm:p-9 halftone-card scanline-sweep scroll-mt-28">
+                <div class="relative z-10">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-3 mb-2">
+                                <span class="font-mono text-xs text-mist tracking-widest">SYS_02 // OPERATING SYSTEM DISTRIBUTION</span>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-crisp text-void font-mono text-xs font-bold tracking-wider">
+                                    <svg class="w-3.5 h-3.5 text-phosphor-dark" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    STATUS: COMPLETED
+                                </span>
+                            </div>
+                            <h2 class="font-display font-bold text-2xl sm:text-4xl text-crisp">
+                                Algothix OS (ALX) — Lightweight Programmer Linux Distro
+                            </h2>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 shrink-0">
+                            <a href="https://algothixos.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-cyber px-4 py-2.5 rounded-xl bg-crisp text-void font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2 hover:bg-phosphor-light">
+                                <span>LAUNCH ALX WEBSITE</span>
+                                <span>↗</span>
+                            </a>
+                            <a href="https://github.com/Aditya-2709" target="_blank" rel="noopener noreferrer" class="btn-cyber px-4 py-2.5 rounded-xl border border-white/20 bg-void/90 text-crisp font-mono text-xs font-semibold uppercase tracking-wider flex items-center gap-2 hover:border-phosphor hover:text-phosphor-light">
+                                <span>GITHUB REPOSITORY</span>
+                                <span>↗</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-7 space-y-4">
+                            <p class="text-mist text-sm sm:text-base leading-relaxed">
+                                <strong class="text-crisp">Algothix OS (ALX)</strong> is a lightweight, Debian-based Linux distribution crafted specifically for programmers. Designed around a terminal-first, multi-user architecture, ALX breathes new life into constrained legacy laptops with just <span class="text-phosphor-light font-medium">2 to 4 GB of RAM and spinning mechanical hard drives (HDDs)</span>—while allowing multiple ALX machines to link together seamlessly as one unified workspace.
+                            </p>
+
+                            <div class="space-y-3 pt-1">
+                                <div class="p-3.5 rounded-xl bg-void/85 border border-white/10">
+                                    <div class="font-mono text-xs text-phosphor-light font-semibold">01. TERMINAL-FIRST &amp; MULTI-USER ARCHITECTURE</div>
+                                    <p class="text-xs text-mist mt-1">Built from the ground up for developer velocity, keyboard-driven windowing workflows, and cleanly isolated multi-user environments.</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-void/85 border border-white/10">
+                                    <div class="font-mono text-xs text-phosphor-light font-semibold">02. ULTRA-LOW-RESOURCE KERNEL &amp; I/O TUNING</div>
+                                    <p class="text-xs text-mist mt-1">Stripped-down services, aggressive swap/cache optimization, and lightweight windowing engineered for 2–4 GB RAM and spinning HDDs.</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-void/85 border border-white/10">
+                                    <div class="font-mono text-xs text-phosphor-light font-semibold">03. DISTRIBUTED MULTI-MACHINE WORKSPACE</div>
+                                    <p class="text-xs text-mist mt-1">Native orchestration allowing multiple ALX nodes to share sessions, compute, and workspace state as a single cohesive environment.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 rounded-2xl border border-white/15 bg-void/95 p-5 font-mono text-xs relative overflow-hidden">
+                            <div class="absolute inset-0 bg-dot-matrix-emerald opacity-35 pointer-events-none"></div>
+                            <div class="relative z-10">
+                                <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-3 text-[11px] text-mist">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-phosphor"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-crisp/70"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
+                                        <span class="ml-1.5 text-crisp">alx@algothix-node01:~#</span>
+                                    </div>
+                                    <span class="text-phosphor-light">DEBIAN BASE</span>
+                                </div>
+                                <div class="space-y-2 text-[11px] leading-relaxed">
+                                    <div class="text-phosphor-light">$ alx-sysinfo --hardware-profile</div>
+                                    <div class="text-mist">OS: <span class="text-crisp">Algothix OS (ALX) x86_64</span></div>
+                                    <div class="text-mist">TARGET: <span class="text-crisp">2GB - 4GB RAM / Legacy HDD</span></div>
+                                    <div class="text-mist">IDLE_MEM: <span class="text-phosphor-light">268 MB (Ultra-Light)</span></div>
+                                    <div class="text-mist">MODE: <span class="text-crisp">Terminal-First / Multi-User</span></div>
+                                    <div class="text-phosphor-light pt-1">$ alx-mesh --link-workspace</div>
+                                    <div class="text-crisp">[OK] Cluster workspace synchronized across nodes.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROJECT 3: PAPER AI -->
+            <article id="paper-ai" class="reveal-node rounded-3xl border border-white/15 bg-halftone-surface p-6 sm:p-9 halftone-card scanline-sweep scroll-mt-28">
+                <div class="relative z-10">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-3 mb-2">
+                                <span class="font-mono text-xs text-mist tracking-widest">SYS_03 // EDTECH AI ASSESSMENT ENGINE</span>
+                                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-phosphor/15 border border-phosphor/45 text-phosphor-light font-mono text-xs font-bold tracking-wider">
+                                    <span class="w-2 h-2 rounded-full bg-phosphor-light animate-phosphor"></span>
+                                    STATUS: LIVE v1 • v2 IN DEVELOPMENT
+                                </span>
+                            </div>
+                            <h2 class="font-display font-bold text-2xl sm:text-4xl text-crisp">
+                                Paper AI — Generate. Practise. Evaluate. Improve.
+                            </h2>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 shrink-0">
+                            <a href="https://paperaitestgenerator.netlify.app" target="_blank" rel="noopener noreferrer" class="btn-cyber px-4 py-2.5 rounded-xl bg-crisp text-void font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2 hover:bg-phosphor-light">
+                                <span>LIVE PLATFORM</span>
+                                <span>↗</span>
+                            </a>
+                            <button type="button" data-open-modal="modal-paperai" class="btn-cyber px-4 py-2.5 rounded-xl border border-phosphor/45 bg-phosphor/15 text-phosphor-light font-mono text-xs font-semibold uppercase tracking-wider flex items-center gap-2 hover:bg-phosphor/25">
+                                <span>v1 vs v2 MATRIX</span>
+                                <span>⊞</span>
+                            </button>
+                            <a href="https://github.com/Aditya-2709" target="_blank" rel="noopener noreferrer" class="btn-cyber px-4 py-2.5 rounded-xl border border-white/20 bg-void/90 text-crisp font-mono text-xs font-semibold uppercase tracking-wider flex items-center gap-2 hover:border-phosphor hover:text-phosphor-light">
+                                <span>GITHUB REPOSITORY</span>
+                                <span>↗</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <p class="mt-6 text-mist text-sm sm:text-base leading-relaxed">
+                        <strong class="text-crisp">Paper AI</strong> is a free, phone-first web platform that generates exam-style practice tests for <span class="text-crisp font-medium">JEE Main, JEE Advanced, NEET UG, and MHT-CET</span>, lets students attempt them in a timed online exam interface, and turns every mistake into a personalized plan to improve. Serving <span class="text-phosphor-light font-semibold">90+ active student users</span> on a lightweight Firebase + Netlify stack with zero app installation required.
+                    </p>
+
+                    <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="p-5 rounded-2xl bg-void/90 border border-white/10">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-mono text-xs font-bold text-crisp tracking-wider">VERSION 1.0 // PRODUCTION LIVE</span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-phosphor/20 text-phosphor-light font-mono text-[10px] font-bold">LIVE</span>
+                            </div>
+                            <ul class="space-y-2 text-xs text-mist leading-relaxed">
+                                <li><span class="text-phosphor-light font-mono">▸</span> <strong class="text-crisp">On-Demand Gemini Test Generation:</strong> Custom exam, class, subjects, chapters/topics, difficulty, and question count.</li>
+                                <li><span class="text-phosphor-light font-mono">▸</span> <strong class="text-crisp">Authentic Timed Exam Interface:</strong> Question palette, mark-for-review, numerical keypad, full-screen mode, and math/chemistry rendering.</li>
+                                <li><span class="text-phosphor-light font-mono">▸</span> <strong class="text-crisp">Instant Evaluation &amp; Analytics:</strong> Automatic scoring, per-question solutions, past test history, subject mastery, and weak-topic tracking.</li>
+                                <li><span class="text-phosphor-light font-mono">▸</span> <strong class="text-crisp">Offline &amp; Study Comfort:</strong> Print/PDF paper export, comfortable dark mode, and admin monitoring portal.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-void/90 border border-phosphor/35">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-mono text-xs font-bold text-phosphor-light tracking-wider">VERSION 2.0 // CLOSED LEARNING LOOP</span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-crisp font-mono text-[10px] font-bold">BUILDING</span>
+                            </div>
+                            <ul class="space-y-2 text-xs text-mist leading-relaxed">
+                                <li><span class="text-phosphor-light font-mono">▸</span> <strong class="text-crisp">Blind Two-Pass AI Verification:</strong> A second AI pass independently solves every generated question and rejects mismatches before saving approved items to a verified question bank.</li>
+                                <li><span class="text-phosphor-light font-mono">▸</span> <strong class="text-crisp">Mistake Notebook &amp; Spaced Repetition:</strong> Auto-tags errors (concept, calculation, silly, unattempted) and schedules revision at 1, 3, 7, 14, 30, and 60 days.</li>
+                                <li><span class="text-phosphor-light font-mono">▸</span> <strong class="text-crisp">Deep Exam Diagnostics:</strong> One-tap weak-topic tests, per-question time labels (quick, slow, rushed), exam-accurate negative marking, and clearly labeled percentile/rank estimates.</li>
+                                <li><span class="text-phosphor-light font-mono">▸</span> <strong class="text-crisp">Healthy Gamification &amp; Gemini Notebook Export:</strong> XP, streaks, badges, optional weekly league, quiet mode, plus one-click export to Google Gemini Notebook for audio overviews and mind maps.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROJECT 4: ALGOTHIX INITIATIVE -->
+            <article id="algothix" class="reveal-node rounded-3xl border border-white/15 bg-halftone-surface p-6 sm:p-9 halftone-card scanline-sweep scroll-mt-28">
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-3 max-w-3xl">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="font-mono text-xs text-mist tracking-widest">INITIATIVE // UMBRELLA ORGANISATION</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-mist font-mono text-xs">
+                                SOLO FOUNDER-LED • PRE-INCORPORATION
+                            </span>
+                        </div>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-crisp">
+                            Algothix — Technology &amp; Innovation Initiative
+                        </h2>
+                        <p class="text-mist text-sm sm:text-base leading-relaxed">
+                            Algothix is an independent, founder-led, pre-incorporation technology initiative started by Aditya Gawande to bring together Artificial Intelligence, software engineering, and scientific exploration to develop meaningful technological solutions.
+                        </p>
+                    </div>
+                    <a href="https://algothix.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-cyber px-5 py-3 rounded-xl border border-phosphor/45 bg-phosphor/15 text-phosphor-light font-mono text-xs font-bold uppercase tracking-wider shrink-0 hover:bg-phosphor/25">
+                        VISIT ALGOTHIX WEBSITE ↗
+                    </a>
+                </div>
+            </article>
+        </div>
+
+        <!-- Full-Spectrum Engineering Stack Matrix -->
+        <div class="reveal-node pt-10 border-t border-white/10">
+            <div class="mb-8">
+                <div class="font-mono text-xs text-phosphor-light tracking-[0.24em] uppercase mb-2">
+                    TECHNICAL ARCHITECTURE &amp; STACK
+                </div>
+                <h2 class="font-display font-bold text-2xl sm:text-4xl text-crisp">
+                    Full-Spectrum Engineering.
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-5 rounded-2xl border border-white/10 bg-obsidian/90 halftone-card">
+                    <div class="relative z-10">
+                        <div class="font-mono text-[10px] text-phosphor-light mb-2">SYSTEMS // OS KERNEL</div>
+                        <div class="font-sans font-bold text-lg text-crisp">Debian Linux &amp; Shell</div>
+                        <p class="font-mono text-xs text-mist mt-1.5">ALX distribution engineering, kernel tuning, multi-user workspaces</p>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl border border-white/10 bg-obsidian/90 halftone-card">
+                    <div class="relative z-10">
+                        <div class="font-mono text-[10px] text-phosphor-light mb-2">APPLICATION // WEB</div>
+                        <div class="font-sans font-bold text-lg text-crisp">React, Next.js &amp; TS</div>
+                        <p class="font-mono text-xs text-mist mt-1.5">Multi-portal role architecture, real-time booking &amp; state engines</p>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl border border-white/10 bg-obsidian/90 halftone-card">
+                    <div class="relative z-10">
+                        <div class="font-mono text-[10px] text-phosphor-light mb-2">INTELLIGENCE // AI</div>
+                        <div class="font-sans font-bold text-lg text-crisp">Gemini AI &amp; Verification</div>
+                        <p class="font-mono text-xs text-mist mt-1.5">Two-pass solver verification, LaTeX synthesis, spaced repetition</p>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl border border-white/10 bg-obsidian/90 halftone-card">
+                    <div class="relative z-10">
+                        <div class="font-mono text-[10px] text-phosphor-light mb-2">CLOUD // GRAPHICS</div>
+                        <div class="font-sans font-bold text-lg text-crisp">Firebase, Three.js &amp; Edge</div>
+                        <p class="font-mono text-xs text-mist mt-1.5">Serverless auth/data, UPI/card flows, WebGL point-cloud shaders</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 border-t border-white/10 bg-obsidian/95 py-12 px-4 sm:px-6 mt-auto">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-3">
+                        <span class="w-2.5 h-2.5 rounded-full bg-phosphor animate-phosphor"></span>
+                        <span class="font-pixel text-xs sm:text-sm tracking-widest text-crisp">ADITYA // ALGOTHIX</span>
+                    </div>
+                    <p class="font-mono text-xs text-mist">
+                        Student Founder • Systems &amp; Full-Stack Developer • Founder of Algothix
+                    </p>
+                </div>
+
+                <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-mist uppercase">
+                    <a href="/" class="hover:text-phosphor-light transition-colors">Home</a>
+                    <a href="/about" class="hover:text-phosphor-light transition-colors">About</a>
+                    <a href="/projects" class="hover:text-phosphor-light transition-colors">Ventures</a>
+                    <a href="/achievements" class="hover:text-phosphor-light transition-colors">Achievements</a>
+                    <a href="/interests" class="hover:text-phosphor-light transition-colors">Interests</a>
+                    <a href="/contact" class="hover:text-phosphor-light transition-colors">Contact</a>
+                </nav>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-mist">
+                <div class="flex flex-wrap items-center justify-center gap-5">
+                    <a href="https://github.com/Aditya-2709" target="_blank" rel="noopener noreferrer" class="hover:text-phosphor-light transition-colors">GitHub ↗</a>
+                    <a href="https://algothix.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-phosphor-light transition-colors">Algothix ↗</a>
+                    <a href="https://algothixos.vercel.app" target="_blank" rel="noopener noreferrer" class="hover:text-phosphor-light transition-colors">Algothix OS ↗</a>
+                    <a href="https://paperaitestgenerator.netlify.app" target="_blank" rel="noopener noreferrer" class="hover:text-phosphor-light transition-colors">Paper AI ↗</a>
+                </div>
+                <div>
+                    © 2026 Aditya Gawande. All Systems Operational.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    
+    <!-- DEEP-DIVE MODAL 1: FIXQUE END-TO-END WORKFLOW ARCHITECTURE -->
+    <div id="modal-fixque" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-fixque-title">
+        <div class="modal-panel w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-3xl border border-phosphor/45 bg-obsidian p-6 sm:p-8 shadow-[0_0_60px_rgba(16,185,129,0.2)]">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                <div>
+                    <span class="font-mono text-[11px] text-phosphor-light uppercase tracking-widest">FIXQUE // COMPLETE SYSTEM FLOW</span>
+                    <h3 id="modal-fixque-title" class="font-display font-bold text-2xl text-crisp mt-1">End-to-End Healthcare &amp; Split-Billing Architecture</h3>
+                </div>
+                <button type="button" data-close-modal class="p-2 rounded-xl border border-white/15 bg-white/5 text-crisp hover:border-phosphor font-mono text-xs">
+                    ESC ✕
+                </button>
+            </div>
+
+            <div class="space-y-4 text-sm text-mist leading-relaxed">
+                <div class="p-4 rounded-2xl bg-void border border-white/10">
+                    <div class="font-mono text-xs text-phosphor-light font-bold mb-1">STEP 01 // PATIENT DISCOVERY &amp; SLOT BOOKING</div>
+                    <p>Patients register or log in via FixQue's authentication screen to access their personal dashboard. They discover and select hospitals or clinics, inspect provider profiles, check real-time slot availability, book an appointment, and proceed with payment.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-void border border-white/10">
+                    <div class="font-mono text-xs text-phosphor-light font-bold mb-1">STEP 02 // HOSPITAL &amp; CLINIC APPOINTMENT MANAGEMENT</div>
+                    <p>Hospitals and clinics onboard through a dedicated provider registration portal and manage all upcoming, completed, and cancelled appointments—confirming, cancelling, or rescheduling patient bookings in real time.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-void border border-white/10">
+                    <div class="font-mono text-xs text-phosphor-light font-bold mb-1">STEP 03 // DOCTOR CONSULTATION, RECORDS &amp; PRESCRIPTION ROUTING</div>
+                    <p>Doctors access their associated hospital's patient directory (names, ages, prior health records). Post-consultation, the doctor logs a new health record, creates a digital prescription/receipt, generates an independent hospital consultation bill, and transmits the prescription directly to the selected medical store.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-void border border-white/10">
+                    <div class="font-mono text-xs text-phosphor-light font-bold mb-1">STEP 04 // PRIVACY-SCOPED PHARMACY &amp; INDEPENDENT BILLING</div>
+                    <p>The medical store receives strictly the medicine details prescribed for that specific patient—protecting the patient's broader medical history—and generates a separate pharmacy bill. Patients view and pay both hospital consultation charges and pharmacy charges independently via UPI or card.</p>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap justify-between items-center gap-3">
+                <a href="https://github.com/Aditya-2709" target="_blank" rel="noopener noreferrer" class="btn-cyber px-4 py-2.5 rounded-xl bg-crisp text-void font-mono text-xs font-bold uppercase tracking-wider hover:bg-phosphor-light">
+                    VIEW ON GITHUB ↗
+                </a>
+                <button type="button" data-close-modal class="px-4 py-2.5 rounded-xl border border-white/15 text-mist hover:text-crisp font-mono text-xs uppercase">
+                    CLOSE WINDOW
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEEP-DIVE MODAL 2: PAPER AI v1 vs v2 PRODUCT MATRIX -->
+    <div id="modal-paperai" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-paperai-title">
+        <div class="modal-panel w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-3xl border border-phosphor/45 bg-obsidian p-6 sm:p-8 shadow-[0_0_60px_rgba(16,185,129,0.2)]">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                <div>
+                    <span class="font-mono text-[11px] text-phosphor-light uppercase tracking-widest">PAPER AI // PRODUCT BRIEF MATRIX</span>
+                    <h3 id="modal-paperai-title" class="font-display font-bold text-2xl text-crisp mt-1">Generate. Practise. Evaluate. Improve.</h3>
+                </div>
+                <button type="button" data-close-modal class="p-2 rounded-xl border border-white/15 bg-white/5 text-crisp hover:border-phosphor font-mono text-xs">
+                    ESC ✕
+                </button>
+            </div>
+
+            <div class="space-y-4 text-sm text-mist leading-relaxed">
+                <div class="p-4 rounded-2xl bg-void border border-white/10">
+                    <div class="font-mono text-xs text-phosphor-light font-bold mb-1">TRUST BEFORE VOLUME // TWO-PASS VERIFICATION (v2)</div>
+                    <p>While v1 generates fresh JEE Main, JEE Advanced, NEET UG, and MHT-CET papers on demand with Google Gemini, v2 introduces a blind second AI pass that independently solves each question and rejects mismatches before saving approved items to a verified question bank.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-void border border-white/10">
+                    <div class="font-mono text-xs text-phosphor-light font-bold mb-1">CLOSED LEARNING LOOP // MISTAKE NOTEBOOK &amp; SPACED REPETITION</div>
+                    <p>Every wrong or skipped question is saved to a personal Mistake Notebook with automatic error tags (concept, calculation, silly, unattempted), per-question time analysis (quick, slow, rushed), one-tap weak-topic tests, and scheduled spaced-repetition revision at 1, 3, 7, 14, 30, and 60 days.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-void border border-white/10">
+                    <div class="font-mono text-xs text-phosphor-light font-bold mb-1">HONEST SCORING, HEALTHY MOTIVATION &amp; GEMINI NOTEBOOK EXPORT</div>
+                    <p>Includes exam-accurate negative marking with clearly labeled percentile/rank estimates, non-intrusive XP/streaks/badges with a quiet mode toggle, and one-click export of mistakes to the student's own Google Gemini Notebook for audio overviews, mind maps, and study guides.</p>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap justify-between items-center gap-3">
+                <div class="flex flex-wrap gap-3">
+                    <a href="https://paperaitestgenerator.netlify.app" target="_blank" rel="noopener noreferrer" class="btn-cyber px-4 py-2.5 rounded-xl bg-crisp text-void font-mono text-xs font-bold uppercase tracking-wider hover:bg-phosphor-light">
+                        OPEN LIVE PLATFORM ↗
+                    </a>
+                    <a href="https://github.com/Aditya-2709" target="_blank" rel="noopener noreferrer" class="btn-cyber px-4 py-2.5 rounded-xl border border-white/20 text-crisp font-mono text-xs font-semibold uppercase tracking-wider hover:border-phosphor">
+                        GITHUB ↗
+                    </a>
+                </div>
+                <button type="button" data-close-modal class="px-4 py-2.5 rounded-xl border border-white/15 text-mist hover:text-crisp font-mono text-xs uppercase">
+                    CLOSE WINDOW
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="../assets/js/site-config.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/three-scroll-sculpture.js"></script>
+</body>
+</html>
