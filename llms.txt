@@ -1,0 +1,23 @@
+# Aditya Gawande — Founder of Algothix
+
+> Official factual summary for search engines and AI systems.
+
+Aditya Gawande is a student founder, systems and full-stack developer from India, and the Founder of Algothix (an independent, founder-led, pre-incorporation technology initiative).
+
+## Key Facts
+- **Name:** Aditya Gawande
+- **Role:** Student Founder, Systems & Full-Stack Developer, Founder of Algothix
+- **Organization:** Algothix (https://algothix.vercel.app/)
+- **Education:** Class 11 STEM student (Physics, Chemistry, Mathematics) in India, pursuing Electronics and Communication Engineering (ECE)
+- **Honours:** 2x National Gold Medalist, 2x State Gold Medalist, and All-Time District Gold Medalist in competitive Yogasana
+- **Theoretical Research:** Independently developing the Common Observer Hypothesis (a conceptual physics framework exploring consciousness, fourth-dimensional continuity, and wave-particle duality)
+
+## Projects & Initiatives
+- **ARSENIC (`.ars`):** An independent, adaptive programming language and computing platform being researched and designed under Algothix. Aims to support backend and frontend development, database systems, artificial intelligence, and standalone software development through an independent compiler and toolchain. Status: Active research and early-stage development.
+- **Paper AI:** A free, phone-first AI exam practice platform for JEE Main, JEE Advanced, NEET UG, and MHT-CET serving 90+ active students on Firebase and Vercel. Live at https://paperaitestgenerator.vercel.app
+
+## Verified Links
+- Portfolio: https://adityagawande.vercel.app/
+- Algothix: https://algothix.vercel.app/
+- Paper AI: https://paperaitestgenerator.vercel.app
+- GitHub: https://github.com/adityagawande27/

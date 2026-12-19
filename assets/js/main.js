@@ -113,7 +113,7 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 
   /* -------------------------------------------------------------------------
-     4. DEEP-DIVE MODALS (FIXQUE & PAPER AI)
+     4. DEEP-DIVE MODALS (ARSENIC & PAPER AI)
      ------------------------------------------------------------------------- */
   const openModalBtns = document.querySelectorAll('[data-open-modal]');
   const closeModalBtns = document.querySelectorAll('[data-close-modal]');

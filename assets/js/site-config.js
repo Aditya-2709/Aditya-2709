@@ -8,9 +8,8 @@ window.FOUNDER_CONFIG = {
   brandHandle: "ADITYA // ALGOTHIX",
   portfolioUrl: "https://adityagawande.vercel.app/",
   algothixUrl: "https://algothix.vercel.app/",
-  algothixOsUrl: "https://algothixos.vercel.app",
-  paperAiUrl: "https://paperaitestgenerator.netlify.app",
-  githubUrl: "https://github.com/Aditya-2709",
+  paperAiUrl: "https://paperaitestgenerator.vercel.app",
+  githubUrl: "https://github.com/adityagawande27/",
   // Add verified LinkedIn URL & Email below when ready:
   linkedinUrl: "",
   email: ""
